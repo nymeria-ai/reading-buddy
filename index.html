@@ -432,6 +432,20 @@ const BUILTIN = [
 עֵץ זַיִת בּוֹגֵר וּבָרִיא יָכוֹל לְהַצְמִיחַ בֵּין 10,000 לְ-40,000 זֵיתִים בְּכָל שָׁנָה!
 הָעֵץ שֶׁנֶּחֱשָׁב לְאֶחָד הָעַתִּיקִים בְּיוֹתֵר בָּעוֹלָם נִמְצָא בַּכְּפָר לְיַד יְרוּשָׁלַיִם. וּמַעֲרִיכִים שֶׁהוּא בֶּן כְּ-4,000 שָׁנָה!
 פַּעַם, לִפְנֵי אַלְפֵי שָׁנִים, אֲנָשִׁים הִשְׁתַּמְּשׁוּ בֶּעָלִים שֶׁל הָעֵץ כְּדֵי לְהָכִין תְּרוּפוֹת לְמַחֲלוֹת וּפְצָעִים.`}
+ ,{id:"poodle", title:"פּוּדֶל טוֹי", titleRead:true, cover:"img/poodle/1.webp", scenes:["img/poodle/1.webp","img/poodle/2.webp","img/poodle/3.webp","img/poodle/4.webp"], fixedParts:true, text:`פּוּדֶל טוֹי
+הַפּוּדֶל הוּא כֶּלֶב שֶׁמַּגִּיעַ בַּמָּקוֹר מִגֶּרְמַנְיָה.
+פַּעַם, לִפְנֵי הֲמוֹן שָׁנִים, הַפּוּדֵלִים הָיוּ כְּלָבִים גְּדוֹלִים שֶׁעָזְרוּ לְצַיָּדִים לְהָבִיא בַּרְוָזִים מִתּוֹךְ הַמַּיִם!
+הַצָּרְפָתִים מְאוֹד אָהֲבוּ אֶת הַכֶּלֶב הַזֶּה, וְהֵם אֵלּוּ שֶׁהָפְכוּ אוֹתוֹ לְכֶלֶב פּוֹפּוּלָרִי בְּכָל הָעוֹלָם.
+
+בְּנֵי הָאָדָם רָצוּ כֶּלֶב קָטָן יוֹתֵר, שֶׁיִּהְיֶה קַל לְהַחֲזִיק בַּבַּיִת אוֹ לָקַחַת עַל הַיָּדַיִם.
+אָז הֵם לָקְחוּ אֶת הַגּוּרִים הֲכִי קְטַנִּים שֶׁנּוֹלְדוּ, וְנָתְנוּ לָהֶם לְהוֹלִיד גּוּרִים מִשֶּׁלָּהֶם.
+
+עַד שֶׁקִּבַּלְנוּ אֶת הַ"פּוּדֶל טוֹי" (שֶׁהוּא מַמָּשׁ פִּצְפּוֹן!). כֶּלֶב בְּגֹדֶל שֶׁל כֶּלֶב צַעֲצוּעַ. (טוֹי בְּאַנְגְּלִית זֶה צַעֲצוּעַ.)
+יֵשׁ לַפּוּדֶל כַּמָּה תְּכוּנוֹת שֶׁהוֹפְכוֹת אוֹתוֹ לְמַמָּשׁ מְיֻחָד:
+1. הַפּוּדֶל נֶחְשָׁב לַכֶּלֶב הַשֵּׁנִי הֲכִי חָכָם בָּעוֹלָם.
+
+2. יֵשׁ לוֹ שֵׂעָר, לֹא פַּרְוָה: לְרֹב הַכְּלָבִים יֵשׁ פַּרְוָה, לַפּוּדֶל יֵשׁ שֵׂעָר שֶׁכִּמְעַט לֹא נוֹשֵׁר.
+3. פּוּדֵלִים מְאוֹד קְשׁוּרִים לַבְּעָלִים שֶׁלָּהֶם. קָשֶׁה לָהֶם לְהִשָּׁאֵר לְבַד בַּבַּיִת הַרְבֵּה שָׁעוֹת.`}
 ];
 let LIB=[];
 async function loadLib(){
@@ -485,6 +499,7 @@ function syllabify(core){
     const c=cs[i], last=out[out.length-1];
     if(!isHeb(c)){ // digits / maqaf
       if(c==='־'||c==='-'){ if(last) last.t+=c; continue }
+      if(/^["'״׳()]$/.test(c)&&last){ last.t+=c; continue } // quote inside a word (הַ"פּוּדֶל) stays with its syllable
       if(last&&last.num){last.t+=c;continue}
       out.push({t:c,v:true,num:true,sh:false});continue;
     }
@@ -545,7 +560,11 @@ function targets(w){
   if(parts.length>1)return [skel(w.core),skel(parts[0])];
   return [skel(w.core)];
 }
+// words the mic may hear in English (טוֹי = "toy")
+const EN_SAY={"טוי":["toy","toi","טוי","טואי","טוי'"]};
 function matches(heardTok,w){
+  const en=EN_SAY[w.core.replace(/[\u0591-\u05C7"'״׳()]/g,'')];
+  if(en){const t=heardTok.toLowerCase().replace(/[^a-z\u05D0-\u05EA']/g,'');if(en.some(x=>x.replace(/'/g,'')===t.replace(/'/g,'')))return true}
   const h=skel(heardTok); if(!h)return false;
   return targets(w).some(t=>{ if(!t)return false; if(t.length<=2)return h===t; if(t.length<=3)return lev(h,t)<=(h.length>=3?1:0)&&h[0]===t[0]; return lev(h,t)<=1||(h.length>=5&&lev(h,t)<=2)});
 }
@@ -592,6 +611,10 @@ function renderHome(){
 }
 const POSE={cheer:['thumbs','cheer','wave'],milestone:['cheer','trophy'],stuck:['read','wave'],start:['wave'],finish:['trophy'],faster:['cheer']};
 let lastCheer=-1,talking=false,cheerGap=0;
+// Dec 17 2026 (Guy): praise/encouragement is shown as text only, never spoken. Audio files are kept; flip to true to bring the voice back.
+const VOICE_PRAISE=false; // cheer, milestone (every 10 words), stuck hints, finish, faster
+const VOICE_START=false;  // "שָׁלוֹם! בּוֹא נִקְרָא יַחַד!" greeting on the scene intro / hero (muted too: it is encouragement-like)
+const voiceOn=kind=>kind==='start'?VOICE_START:VOICE_PRAISE;
 const audioCache={};
 function pandaPose(p){$('buddy-img').src='img/panda/'+p+'.webp'}
 function pandaSay(kind,i,silent){
@@ -603,14 +626,14 @@ function pandaSay(kind,i,silent){
   if(!covered){const poses=POSE[kind];pandaPose(poses[Math.floor(Math.random()*poses.length)]);
   const im=$('buddy-img');im.classList.remove('jump');void im.offsetWidth;im.classList.add('jump')}
   let dur=1600;
-  if(opts.snd&&!silent){
+  if(opts.snd&&!silent&&voiceOn(kind)){
     const src=vSrc(kind,i);const a=audioCache[src]||(audioCache[src]=new Audio(src));
     try{a.currentTime=0;talking=true;a.onended=()=>{talking=false};a.onerror=()=>{talking=false};a.play().catch(()=>{talking=false})}catch(e){talking=false}
     dur=2200;
   }
   s._t=setTimeout(()=>{s.classList.remove('show');pandaPose('read')},dur);
 }
-function preloadVoice(){Object.keys(VOICE).forEach(k=>VOICE[k].forEach((_,i)=>{const src=vSrc(k,i);if(!audioCache[src]){const a=new Audio();a.preload='auto';a.src=src;audioCache[src]=a}}))}
+function preloadVoice(){if(!VOICE_PRAISE&&!VOICE_START)return;Object.keys(VOICE).forEach(k=>VOICE[k].forEach((_,i)=>{const src=vSrc(k,i);if(!audioCache[src]){const a=new Audio();a.preload='auto';a.src=src;audioCache[src]=a}}))}
 const EMO=["⚽","⭐","🎋","✨","🐼","🌟","🎉","⚽","💚","🏆"];
 const BIG=[["🎉","{n} מִלִּים!"],["🔥",{m:"אַתָּה עַל אֵשׁ!",f:"אַתְּ עַל אֵשׁ!"}],["🦸",{m:"גִּבּוֹר קְרִיאָה!",f:"גִּבּוֹרַת קְרִיאָה!"}],["🚀",{m:"טָס קָדִימָה!",f:"טָסָה קָדִימָה!"}],["💪","אֵיזֶה כֹּחַ!"],["🏅",{m:"אַלּוּף הַקְּרִיאָה!",f:"אַלּוּפַת הַקְּרִיאָה!"}]];
 
@@ -685,7 +708,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>{
 $('name').value=store.get('name','');$('name').oninput=e=>{store.set('name',e.target.value.trim());renderHome()};
 loadLib().then(()=>selectText(new URLSearchParams(location.search).get('t')||store.get('text','taki')));
 
-$('hero').onclick=()=>{audioInit();if(opts.snd)new Audio(vSrc('start',0)).play().catch(()=>{})};
+$('hero').onclick=()=>{audioInit();if(opts.snd&&voiceOn('start'))new Audio(vSrc('start',0)).play().catch(()=>{})};
 document.querySelectorAll('#gender [data-g]').forEach(b=>b.onclick=()=>{store.set('gender',b.dataset.g);applyGender()});
 applyGender();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s-read'){FS=0}if(id==='s-start')renderHome()}
@@ -696,7 +719,7 @@ $('home').onclick=()=>{stopMic();stopAI();renderParts();show('s-start')};
 
 function start(){
   const text=sel===-1?PARTS.map(p=>p.text).join(' '):PARTS[sel].text;
-  W=tokenize(text);FS=0;wi=0;si=0;stars=0;helpUsed=0;t0=Date.now();lastAdvance=Date.now();
+  W=tokenize(text);if(curText.titleRead&&sel<=0){const n=curText.title.split(/\s+/).length;if(W[n-1])W[n-1].end=true} /* title = first words of part 1, its own sentence */FS=0;wi=0;si=0;stars=0;helpUsed=0;t0=Date.now();lastAdvance=Date.now();
   $('word').classList.toggle('colored',opts.col||opts.mode!=='tap');
   $('ctx').style.display=opts.ctx?'block':'none';
   $('s-read').classList.toggle('micmode',opts.mode!=='tap');
@@ -748,7 +771,7 @@ function render(done){
   w.syl.forEach((s,k)=>{
     let cls='syl c'+(k%2);
     if(stepSyl)cls+=k<si?' past':k===si?' now':' fut';
-    h+=`<span class="${cls}">${s}</span>`;
+    h+=`<span class="${cls}">${s.replace(/["'״׳()]/g,'<span class="punct">$&</span>')}</span>`;
     if(SPLIT&&k===splitAt(w))h+='<span class="br"></span>';
   });
   if(w.post)h+=`<span class="punct">${w.post}</span>`;
@@ -973,7 +996,7 @@ function finish(){
   const streak=bumpStreak();store.set('xp',store.get('xp',0)+stars);
   $('end-title').textContent=(name?`${name}, `:'')+G('סִיַּמְתָּ! 🏆','סִיַּמְתְּ! 🏆');
   const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-  setTimeout(()=>{if(opts.snd){const k=prev&&secs<prev.last?'faster':'finish';const a=new Audio(vSrc(k,0));a.play().catch(()=>{})}},500);
+  setTimeout(()=>{if(opts.snd&&VOICE_PRAISE){const k=prev&&secs<prev.last?'faster':'finish';const a=new Audio(vSrc(k,0));a.play().catch(()=>{})}},500);
   let s4;
   if(prev&&secs<prev.last)s4=['🚀',G('מָהִיר יוֹתֵר מִפַּעַם קוֹדֶמֶת!','מְהִירָה יוֹתֵר מִפַּעַם קוֹדֶמֶת!')];
   else if(prev)s4=['💪',G('כָּל קְרִיאָה מְחַזֶּקֶת אוֹתְךָ!','כָּל קְרִיאָה מְחַזֶּקֶת אוֹתָךְ!')];

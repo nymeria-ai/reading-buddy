@@ -53,10 +53,10 @@ for (const [name, s] of Object.entries({ phone: { w: 390, h: 844, m: true }, des
   ok(g1.srcs.filter(r => r[0] === 'object').every(r => r[1].endsWith('-f.mp3')), `${name} girl: gendered lines -> -f.mp3`);
   await page.click('#sheet-ok'); await page.waitForTimeout(200);
   await page.screenshot({ path: `${out}/para-${name}-5-start-girl.png` });
-  // play a gendered line and check the audio element source actually requested
+  // gendered bubble text; since Dec 17 2026 praise is text-only (VOICE_PRAISE=false) so no audio element may be created/played; the gendered file name is still resolved by vSrc
   await page.evaluate(() => { sel = 0; opts.mode = 'tap' }); await page.click('#go'); await page.waitForTimeout(900); await page.click('#intro'); await page.waitForTimeout(200);
-  const sp = await page.evaluate(() => { pandaSay('stuck', 2); return { say: $('say').textContent, src: Object.keys(audioCache).filter(k => k.includes('stuck-2')) } });
-  ok(sp.say.includes('בּוֹאִי') && sp.src.some(s => s.endsWith('stuck-2-f.mp3')), `${name} girl bubble+audio: ${sp.say} ${sp.src}`);
+  const sp = await page.evaluate(() => { pandaSay('stuck', 2); return { say: $('say').textContent, src: Object.keys(audioCache).filter(k => k.includes('stuck-2')), file: vSrc('stuck', 2) } });
+  ok(sp.say.includes('בּוֹאִי') && sp.file.endsWith('stuck-2-f.mp3') && sp.src.length === 0, `${name} girl bubble text, no praise audio: ${sp.say} ${sp.file} cached=${sp.src}`);
   await page.screenshot({ path: `${out}/para-${name}-6-read-girl.png` });
   await page.evaluate(() => { wi = W.length - 1; si = W[wi].syl.length - 1; busy = false; nextStep() }); await page.waitForTimeout(1200);
   const e2 = await page.evaluate(() => ({ title: $('end-title').textContent, body: $('end-body').innerText }));
