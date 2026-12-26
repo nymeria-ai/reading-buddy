@@ -446,6 +446,22 @@ const BUILTIN = [
 
 2. יֵשׁ לוֹ שֵׂעָר, לֹא פַּרְוָה: לְרֹב הַכְּלָבִים יֵשׁ פַּרְוָה, לַפּוּדֶל יֵשׁ שֵׂעָר שֶׁכִּמְעַט לֹא נוֹשֵׁר.
 3. פּוּדֵלִים מְאוֹד קְשׁוּרִים לַבְּעָלִים שֶׁלָּהֶם. קָשֶׁה לָהֶם לְהִשָּׁאֵר לְבַד בַּבַּיִת הַרְבֵּה שָׁעוֹת.`}
+ ,{id:"family", title:"יוֹם הַמִּשְׁפָּחָה", titleRead:true, cover:"img/family/1.webp", scenes:["img/family/1.webp","img/family/2.webp","img/family/3.webp","img/family/4.webp"], fixedParts:true, text:`יוֹם הַמִּשְׁפָּחָה
+הַאִם יְדַעְתֶּם שֶׁפַּעַם, לִפְנֵי שֶׁהָיָה לָנוּ אֶת "יוֹם הַמִּשְׁפָּחָה", קָרְאוּ לַיּוֹם הַזֶּה "יוֹם הָאֵם"?
+בֶּעָבָר, הִקְדִּישׁוּ אֶת הַיּוֹם הַזֶּה רַק לְאִמָּהוֹת כְּדֵי לְהַגִּיד לָהֶן תּוֹדָה.
+אֲבָל עִם הַזְּמַן, הֵבִינוּ שֶׁבְּכָל מִשְׁפָּחָה יֵשׁ הֲמוֹן אֲנָשִׁים שֶׁאוֹהֲבִים אוֹתָנוּ – אַבָּא, אִמָּא, סָבִים וְסָבְתוֹת.
+
+לָכֵן, הֻחְלַט לְשַׁנּוֹת אֶת הַשֵּׁם לְ"יוֹם הַמִּשְׁפָּחָה", כְּדֵי שֶׁנּוּכַל לַחְגֹּג יַחַד עִם כָּל מִי שֶׁיָּקָר לָנוּ!
+מִי הָיְתָה הֶנְרִיֵּטָה סוֹלְד?
+אֲנַחְנוּ חוֹגְגִים אֶת יוֹם הַמִּשְׁפָּחָה בַּתַּאֲרִיךְ הָעִבְרִי ל' בִּשְׁבָט. זֶהוּ יוֹם הַזִּכָּרוֹן שֶׁל אִשָּׁה מְיֻחֶדֶת מְאוֹד בְּשֵׁם הֶנְרִיֵּטָה סוֹלְד.
+
+הֶנְרִיֵּטָה לֹא הָיוּ יְלָדִים מִשֶּׁלָּהּ, אֲבָל הִיא הָיְתָה כְּמוֹ "אִמָּא" לְאַלְפֵי יְלָדִים שֶׁעָלוּ לְאֶרֶץ יִשְׂרָאֵל לְבַדָּם.
+הִיא דָּאֲגָה לָהֶם לְאֹכֶל, לַבְּגָדִים וּלְבַיִת חַם.
+בִּגְלַל הַלֵּב הַגָּדוֹל שֶׁלָּהּ וְהַטִּפּוּל הַמָּסוּר בַּיְּלָדִים, הֶחֱלִיטוּ לַחְגֹּג אֶת יוֹם הָאֵם (שֶׁהָפַךְ לְיוֹם הַמִּשְׁפָּחָה) בַּיּוֹם שֶׁבּוֹ הִיא נִפְטְרָה.
+
+הַיְדַעְתֶּם? מָתַי הַכֹּל הִתְחִיל בָּעוֹלָם?
+יוֹם הָאֵם לֹא הִתְחִיל בְּיִשְׂרָאֵל. הַפַּעַם הָרִאשׁוֹנָה שֶׁחָגְגוּ אֶת יוֹם הָאֵם בָּעוֹלָם הָיְתָה לִפְנֵי יוֹתֵר מִ-100 שָׁנִים (בִּשְׁנַת 1908) בְּאַרְצוֹת הַבְּרִית. אִשָּׁה בְּשֵׁם אָנָה רָצְתָה לְכַבֵּד אֶת אִמָּא שֶׁלָּהּ, וְהֵקִימָה טֶקֶס מְיֻחָד שֶׁהָפַךְ עִם הַשָּׁנִים לְמִנְהָג בְּכָל הָעוֹלָם!
+יוֹם מִשְׁפָּחָה שָׂמֵחַ לְכֻלְּכֶם!`}
 ];
 let LIB=[];
 async function loadLib(){
@@ -477,7 +493,11 @@ let curText=null, PARTS=[];
 const NUM_SAY = {"40":["40","ארבעים"],"60":["60","שישים"],"1983":["1983","אלף תשע מאות שמונים ושלוש"],
  "1934":["1934","אלף תשע מאות שלושים וארבע"],"90":["90","תשעים"],"15":["15","חמש עשרה","חמישה עשר"],"3":["3","שלושה","שלוש"],
  "600":["600","שש מאות","שש-מאות"],"1":["1","אחת","אחד"],"2":["2","שתיים","שניים","שתים"],"4":["4","ארבע","ארבעה"],
- "10000":["10000","עשרת אלפים","עשרת אלף","עשרה אלף","עשר אלף"],"40000":["40000","ארבעים אלף"],"4000":["4000","ארבעת אלפים","ארבעה אלף","ארבע אלף"]};
+ "10000":["10000","עשרת אלפים","עשרת אלף","עשרה אלף","עשר אלף"],"40000":["40000","ארבעים אלף"],"4000":["4000","ארבעת אלפים","ארבעה אלף","ארבע אלף"],
+ "100":["100","מאה"],"1908":["1908","אלף תשע מאות ושמונה","אלף תשע מאות שמונה"]};
+// a letter with a geresh used as a number (ל' בִּשְׁבָט = the 30th): the spoken number, or the letter name
+const GERESH_SAY={"ל":{say:"שְׁלוֹשִׁים",ok:["שלושים","שלשים","ל","למד"]}};
+const gereshNum=w=>/['׳]/.test(w.post)&&GERESH_SAY[w.core.replace(/[\u0591-\u05C7]/g,'')];
 // single Hebrew letters (נ, ג, ה, פ on the dreidel) are read by their names
 const LETTER_SAY={"נ":["נון","נ"],"ג":["גימל","ג"],"ה":["הא","הי","ה"],"פ":["פא","פה","פי","פ"]};
 // multi-word spoken numbers: the mic gives one word at a time, so the first spoken word also counts ("אלף…", "חמש…")
@@ -537,6 +557,7 @@ function tokenize(text){
   text.split(/\s+/).filter(Boolean).forEach(raw=>{
     const m=raw.match(/^([^\u05D0-\u05EA0-9]*)(.*?)([^\u05D0-\u05EA\u05B0-\u05C70-9]*)$/);
     const pre=m[1], core=m[2], post=m[3];
+    if(!core&&words.length){words[words.length-1].post+=' '+raw;return} // a lone dash (–) is punctuation of the previous word, not a word to read
     words.push({pre,core,post,syl:syllabify(core),end:/[.?!:]/.test(post)&&!/^\d+$/.test(core)}); // "1." list marker is not a sentence end
   });
   return words;
@@ -554,6 +575,7 @@ function targets(w){
   const plain=w.core.replace(/[\u0591-\u05C7]/g,'').replace(/[־-]/g,'');
   const digits=plain.match(/\d[\d,]*\d|\d/); // "10,000": the comma is part of the number
   if(digits){const pre=plain.replace(digits[0],'').replace(/,/g,'');return numForms(digits[0].replace(/,/g,'')).flatMap(n=>[skel(pre+n),skel(n)])}
+  const gn=gereshNum(w);if(gn)return gn.ok.map(skel);
   if(LETTER_SAY[plain])return LETTER_SAY[plain].map(skel);
   // hyphenated compound (שְׁטְרָאוּס-עֲלִית) is said as two words: accept the joined form or its first word
   const parts=w.core.replace(/[\u0591-\u05C7]/g,'').split(/[־-]/).filter(Boolean);
@@ -827,6 +849,7 @@ $('help').onclick=()=>{
   const w=W[wi];if(!w||!window.speechSynthesis)return;helpUsed++;
   const stepSyl=opts.mode==='tap'&&opts.syl;
   let t=stepSyl&&w.syl.length>1?w.syl[si]:w.core;
+  const gn=gereshNum(w);if(gn)t=gn.say;
   const plainDigits=t.replace(/[\u0591-\u05C7]/g,'');
   speak(t);
 };
